@@ -1,0 +1,171 @@
+/* ══════════════════════════════════════════════════════════════════
+   ACP Invites • Universal High-End Enhancements
+   Applied across all wedding invitation templates
+   ══════════════════════════════════════════════════════════════════ */
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  -webkit-overflow-scrolling: touch;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── 1. Hide All Competitor Badges, Watermarks & Framer Overlays ── */
+#__framer-badge-container,
+.framer-badge,
+.__framer-badge,
+[data-framer-name*="Watermark"],
+[data-framer-name*="watermark"],
+[data-framer-name*="Artful Invites"],
+[data-framer-name*="The Artful Invites Tile"],
+[data-framer-name*="Brand Logo"],
+.framer-1bbdmlz,
+.framer-1gcmhtz {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ── 2. Touch & Tap Polish for Mobile ── */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+}
+
+/* ── 3. High-End Floating Audio Control ── */
+.acp-floating-audio {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  z-index: 999999;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(22, 14, 10, 0.82);
+  border: 1.5px solid rgba(212, 175, 55, 0.85);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(212, 175, 55, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s ease, border-color 0.25s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  outline: none;
+  user-select: none;
+}
+
+.acp-floating-audio:hover {
+  transform: scale(1.08);
+  background: rgba(35, 20, 14, 0.94);
+  border-color: #ffd700;
+}
+
+.acp-floating-audio:active {
+  transform: scale(0.95);
+}
+
+.acp-floating-audio.is-muted {
+  opacity: 0.7;
+  border-color: rgba(180, 150, 120, 0.5);
+}
+
+.acp-floating-audio svg {
+  width: 20px;
+  height: 20px;
+  fill: #f5deb3;
+  transition: transform 0.2s ease;
+}
+
+.acp-floating-audio.is-playing svg {
+  animation: acpAudioPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes acpAudioPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgba(255, 215, 0, 0.7));
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 7px rgba(255, 223, 126, 0.95));
+  }
+}
+
+/* ── 4. Reduced Motion Fallback ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .acp-floating-audio.is-playing svg {
+    animation: none !important;
+  }
+}
+
+/* ── 5. Universal RSVP Removal ── */
+[data-framer-name="PAGE 6"],
+.acp-rsvp-page,
+.acp-primary-action,
+.acp-action-layout,
+.acp-rsvp-seal,
+[data-framer-name*="RSVP" i],
+[data-framer-name*="rsvp" i],
+[data-framer-name="Click the link to RSVP"],
+[data-framer-name="CTA - RSVP"],
+[data-framer-name="WILL YOU JOIN US"],
+[data-framer-name*="WILL YOU JOIN US" i],
+[id="rsvp"],
+#rsvp,
+[id="rsvpButtons"],
+[id="rsvpFormContainer"],
+[id="rsvpNoContainer"],
+.rsvp-inner,
+.rsvp-choice,
+.rsvp-actions,
+.rsvp-step,
+.framer-qjkx73-container,
+.framer-p6x9fc,
+.framer-2du27c,
+.framer-1su62bo,
+.framer-1i3op6x-container,
+.framer-1ygcks4-container,
+.framer-1muswfk-container,
+.framer-1ckhhc0,
+.framer-1ecqv69,
+.framer-r0208o,
+.framer-sgkhjh-container {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ── Ensure Message Scroll Text and similar animated text is visible ── */
+[data-framer-name="Message Scroll Text"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+[data-framer-name="Message Scroll Text"] span {
+  color: #5f250f !important;
+}
