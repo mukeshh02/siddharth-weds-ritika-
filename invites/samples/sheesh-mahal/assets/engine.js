@@ -539,7 +539,7 @@
   const ownVenue = (e) => has(e?.address) || !!mapOf(e);
   // The town under a function at the main venue, when others are elsewhere (a Bangalore puja and an
   // Udaipur sangeet), so guests can tell where each is (a bride asked, 4 November 2026).
-  const townLine = (e) => (!ownVenue(e) && has(data.city) && (data.events || []).some(ownVenue) ? pick(data.city) : "");
+  const townLine = (e) => (custom().noVenueCity !== true && !ownVenue(e) && has(data.city) && (data.events || []).some(ownVenue) ? pick(data.city) : "");
   // A function given its own address or map is at the main venue all the same when it repeats the
   // venue's map link or address, or names the venue (up to its first comma) in its place or address
   // (atMainVenue in lib/wedding.ts, 10 November 2026). cards.js and walk.js have the same.
@@ -571,7 +571,7 @@
     const town = city.split(/[,/]/)[0].trim().toLowerCase();
     // The venue with its town, unless its name already gives the town: a wedding "in Raibidpura" read
     // "रायबिड़पुरा, रायबिड़पुरा" (Monika's card, 19 November 2026). Kept the same in cards.js and walk/walk.js.
-    const venueTown = () => { const n = String(pick(data.venue.name)).trim(); return town && n.toLowerCase().includes(town) ? n : `${n}${city ? `, ${city}` : ""}`; };
+    const venueTown = () => { const n = String(pick(data.venue.name)).trim(); return (custom().noVenueCity === true || (town && n.toLowerCase().includes(town))) ? n : `${n}${city ? `, ${city}` : ""}`; };
     if (custom().mainVenue === true) return has(data.venue?.name) ? venueTown() : "";
     const m = events().find((e) => istDay(e.start) === istDay(mainDate()) && WEDDING_FN.test(`${e.name?.en || ""} ${e.name?.hi || ""}`)) || mainEvent();
     if (m && istDay(m.start) === istDay(mainDate()) && ownVenue(m) && !atMainVenue(m)) {
